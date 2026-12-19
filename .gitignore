@@ -1,0 +1,57 @@
+# Private datasets and case material
+/dataset/
+/IARC/
+/pseudo_dataset/
+/inference_notebook/
+
+# Notebooks contain saved outputs, case references, and machine-specific paths
+*.ipynb
+.ipynb_checkpoints/
+
+# Internal or sensitive working material
+/docs/clinical_notes.md
+/docs/research_log.md
+/docs/experiments.md
+/discard/
+
+# Generated experiment outputs
+/experiments/
+**/checkpoints/
+**/predictions/
+**/metrics/
+**/reports/
+**/logs/
+**/plots/
+
+# Data tables and medical images (defense in depth)
+*.csv
+*.tsv
+*.parquet
+*.xlsx
+*.xls
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.bmp
+
+# Model weights and serialized artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+
+# Python and editor-generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
