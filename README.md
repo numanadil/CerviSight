@@ -100,7 +100,6 @@ This v1 workspace does not currently include a packaged command-line interface, 
 - Performance may vary across institutions, devices, populations, image acquisition protocols, and label practices.
 - Predictions can be wrong or poorly calibrated; human clinical judgment must not be replaced by this code.
 - The repository has no license file yet. All rights are reserved unless a license is added by the project owner.
-
 ## Data-Safe Publishing
 
 The root `.gitignore` excludes the private source folders (`dataset/`, `IARC/`, and `pseudo_dataset/`), CSV and image files, model checkpoints, experiment artifacts, saved notebooks, and internal research notes. Before publishing, verify that no private files were previously staged or committed. `.gitignore` does not remove files already in Git history; if sensitive data has ever been committed, treat it as exposed and follow your institution's incident and history-removal process before making the repository public.
