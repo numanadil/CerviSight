@@ -1,6 +1,10 @@
 # CerviSight
 
-**CerviSight** is a research codebase for paired-image cervical visual inspection with acetic acid (VIA). The v1 baseline takes pre- and post-acetic-acid images as a pair and predicts six clinical attributes, then applies a configured scoring rule to produce a coarse final category.
+### Cervical Visual Inspection with Acetic Acid Research Framework
+
+## About
+
+CerviSight is an experimental research codebase for paired-image cervical visual inspection with acetic acid (VIA). The v1 baseline takes pre- and post-acetic-acid images as a pair and predicts six clinical attributes, then applies a configured scoring rule to produce a coarse final category. The title describes the project's scope; it is not an expansion of the name into an acronym.
 
 > **Research software only.** CerviSight is not a medical device, has not been established as safe or effective for clinical use, and must not be used to diagnose, screen, triage, or guide treatment. Predictions require independent clinical validation. Do not upload patient images, labels, metadata, or other identifying health information to this repository.
 
@@ -18,6 +22,21 @@ The baseline uses a shared EfficientNet-B4 feature extractor for both images. It
 | Contact bleeding | None, Minor, Definite |
 
 The configured scoring rule sums the six predicted class indices and maps the total to Negative (0-3), Positive (4-8), or Suspicious (9+). This is an experimental software rule, not a clinical guideline or validated decision threshold.
+
+## Preliminary Results
+
+The v1 experiment notes report the following per-task accuracies on a validation set of 12 patients:
+
+| Clinical task | Accuracy |
+| --- | ---: |
+| Acetowhite intensity | 58.3% |
+| Lesion margin | 83.3% |
+| Lesion size | 83.3% |
+| Squamocolumnar junction (SCJ) | 75.0% |
+| Surface lesion | 75.0% |
+| Contact bleeding | 83.3% |
+
+These are preliminary descriptive results from a very small validation set, included for transparency rather than as evidence of clinical performance. They are not a benchmark, independent validation, or a claim of generalization. The small sample makes each estimate highly uncertain; these values should not be used to compare systems or support clinical decisions. The underlying data, predictions, checkpoints, and detailed experiment artifacts remain private and are not included here.
 
 ## Repository Layout
 
@@ -73,7 +92,7 @@ This v1 workspace does not currently include a packaged command-line interface, 
 ## Current Scope And Limitations
 
 - The implementation is an experimental baseline, not a clinically validated system.
-- No data, trained checkpoint, benchmark claim, or reproducible public evaluation is provided here.
+- No data, trained checkpoint, benchmark claim, or reproducible public evaluation protocol is provided here.
 - Performance may vary across institutions, devices, populations, image acquisition protocols, and label practices.
 - Predictions can be wrong or poorly calibrated; human clinical judgment must not be replaced by this code.
 - The repository has no license file yet. All rights are reserved unless a license is added by the project owner.
