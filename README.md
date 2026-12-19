@@ -4,7 +4,7 @@
 
 ## About
 
-CerviSight is an experimental research codebase for paired-image cervical visual inspection with acetic acid (VIA). The v1 baseline takes pre- and post-acetic-acid images as a pair and predicts six clinical attributes, then applies a configured scoring rule to produce a coarse final category. The title describes the project's scope; it is not an expansion of the name into an acronym.
+CerviSight is an experimental research codebase for paired-image cervical visual inspection with acetic acid (VIA). Its input is a matched pair of cervical images: one captured before acetic acid is applied (pre-VIA) and one captured after application (post-VIA). The v1 baseline predicts six clinical attributes from this pair, then applies a configured scoring rule to produce a coarse final category. The title describes the project's scope; it is not an expansion of the name into an acronym.
 
 > **Research software only.** CerviSight is not a medical device, has not been established as safe or effective for clinical use, and must not be used to diagnose, screen, triage, or guide treatment. Predictions require independent clinical validation. Do not upload patient images, labels, metadata, or other identifying health information to this repository.
 
@@ -24,6 +24,10 @@ The baseline uses a shared EfficientNet-B4 feature extractor for both images. It
 The configured scoring rule sums the six predicted class indices and maps the total to Negative (0-3), Positive (4-8), or Suspicious (9+). This is an experimental software rule, not a clinical guideline or validated decision threshold.
 
 ## Preliminary Results
+
+### Primary Research Limitation
+
+The main bottleneck is access to a sufficiently large, representative, and appropriately approved dataset of matched pre- and post-acetic-acid images with reliable clinical labels. The results below come from a validation set of only 12 patients because the available dataset is limited; this is too small to support robust conclusions about generalization or clinical performance. Raw patient data cannot be included in this repository and must only be accessed under the relevant data-use and institutional approvals.
 
 The v1 experiment notes report the following per-task accuracies on a validation set of 12 patients:
 
